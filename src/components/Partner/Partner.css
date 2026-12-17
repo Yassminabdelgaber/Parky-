@@ -1,0 +1,98 @@
+/* ============ PARTNER — garage owners, cinematic photo + guard widget ============ */
+.pt { position: relative; background: var(--wine-900); padding: clamp(56px, 8vw, 110px) 0; color: #fff; overflow: hidden; }
+.pt::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 15% 10%, rgba(224, 88, 127, 0.25), transparent 45%), radial-gradient(circle at 90% 90%, rgba(244, 185, 122, 0.16), transparent 45%); }
+.pt .container { position: relative; width: min(1180px, 92%); }
+
+.pt__photo { position: relative; aspect-ratio: 2.3 / 1; border-radius: 30px; overflow: hidden; border: 1px solid var(--glass-line); box-shadow: 0 34px 90px rgba(0, 0, 0, 0.55), 0 0 80px rgba(224, 88, 127, 0.18); }
+.pt__frame { position: absolute; inset: -40px 0; transform: translateY(var(--py, 0px)); will-change: transform; }
+.pt__frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; user-select: none; }
+.pt__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(29, 9, 16, 0.95) 0%, rgba(29, 9, 16, 0.55) 45%, rgba(29, 9, 16, 0.15) 75%), linear-gradient(to inline-end, rgba(29, 9, 16, 0.7), transparent 60%); }
+[dir="rtl"] .pt__shade { background: linear-gradient(to top, rgba(29, 9, 16, 0.95) 0%, rgba(29, 9, 16, 0.55) 45%, rgba(29, 9, 16, 0.15) 75%), linear-gradient(to left, rgba(29, 9, 16, 0.7), transparent 60%); }
+[dir="ltr"] .pt__shade { background: linear-gradient(to top, rgba(29, 9, 16, 0.95) 0%, rgba(29, 9, 16, 0.55) 45%, rgba(29, 9, 16, 0.15) 75%), linear-gradient(to right, rgba(29, 9, 16, 0.7), transparent 60%); }
+
+.pt__copy { position: absolute; inset-inline-start: clamp(20px, 4vw, 56px); bottom: clamp(20px, 3.4vw, 46px); display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 70%; }
+.pt__copy h2 { font-size: clamp(30px, 4.8vw, 62px); font-weight: 800; line-height: 1.15; }
+.pt__copy h2 span { background: linear-gradient(100deg, #ffe2c2, #f4b97a 50%, #ff8aa8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pt__perks { display: flex; flex-wrap: wrap; gap: 10px; }
+.pt__perks li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; font-size: clamp(13px, 1.2vw, 15px); font-weight: 600; background: rgba(46, 16, 25, 0.6); border: 1px solid var(--glass-line); backdrop-filter: blur(8px); }
+.pt__perks svg { color: var(--gold); }
+.pt__chip { position: absolute; top: 7%; inset-inline-end: 6%; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: rgba(15, 80, 55, 0.65); border: 1px solid rgba(80, 230, 160, 0.5); color: #8cf5c4; font-weight: 700; font-size: 14px; backdrop-filter: blur(8px); box-shadow: 0 0 26px rgba(63, 208, 138, 0.35); animation: floatY 5s ease-in-out infinite; }
+
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+@media (max-width: 900px) {
+  .pt__photo { aspect-ratio: 4 / 4.6; }
+  .pt__frame img { object-position: 38% center; }
+  .pt__copy { max-width: calc(100% - 40px); }
+  .pt__chip { top: 5%; }
+}
+@media (prefers-reduced-motion: reduce) { .pt__chip { animation: none; } }
+
+/* Language-aware partner banner actions and copy layout */
+.pt__copy {
+  width: min(66%, 760px);
+  max-width: 66%;
+  text-align: start;
+  direction: inherit;
+}
+.pt__copy h2 {
+  max-width: 100%;
+  text-wrap: balance;
+}
+.pt__perks {
+  direction: inherit;
+  justify-content: flex-start;
+}
+.pt__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  direction: inherit;
+}
+.pt__action {
+  min-width: 190px;
+  min-height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+.pt__action:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(244, 185, 122, .42), 0 0 22px rgba(255, 128, 169, .2);
+  filter: brightness(1.04);
+}
+.pt__action:focus-visible {
+  outline: 3px solid rgba(255, 224, 194, .9);
+  outline-offset: 4px;
+}
+
+/* The content and dark overlay follow the selected language direction. */
+/* Keep the copy on the same clear side of the garage photo in both languages.
+   Only text direction/alignment changes, so the composition stays balanced. */
+[dir="ltr"] .pt__copy,
+[dir="rtl"] .pt__copy { right: clamp(24px, 4vw, 64px); left: auto; }
+[dir="ltr"] .pt__shade,
+[dir="rtl"] .pt__shade {
+  background:
+    linear-gradient(to top, rgba(29, 9, 16, .88) 0%, rgba(29, 9, 16, .38) 52%, rgba(29, 9, 16, .08) 100%),
+    linear-gradient(to left, rgba(29, 9, 16, .86) 0%, rgba(29, 9, 16, .58) 38%, transparent 76%);
+}
+
+@media (max-width: 900px) {
+  .pt__copy { width: auto; max-width: calc(100% - 40px); }
+  .pt__actions { width: 100%; gap: 10px; }
+  .pt__action { min-width: 0; flex: 1 1 220px; }
+}
+@media (max-width: 560px) {
+  .pt__actions { flex-direction: column; align-items: stretch; }
+  .pt__action { width: 100%; flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt__action { transition: none; }
+  .pt__action:hover { transform: none; }
+}

@@ -1,0 +1,63 @@
+/* Parky motion system — coordinated, restrained motion across the full site */
+:root{--motion-ease:cubic-bezier(.2,.75,.2,1);--motion-fast:220ms;--motion-mid:520ms}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+:focus-visible{outline:3px solid rgba(244,185,122,.85);outline-offset:3px}
+
+/* Section atmosphere */
+.owner-intro::after,.owner-steps::after,.pt::after,.cg::after{content:"";position:absolute;pointer-events:none;inset:0;opacity:.42;background:radial-gradient(ellipse at 12% 88%,rgba(244,185,122,.09),transparent 34%);}
+.owner-intro>.container,.owner-steps>.container,.pt>.container,.cg>.container{position:relative;z-index:1}
+
+/* Home feature cards */
+.owner-card{overflow:hidden;transform:translateZ(0)}
+.owner-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 24%,rgba(255,255,255,.1) 48%,transparent 66%);transform:translateX(-130%);transition:transform .9s ease}
+.owner-card:hover::before{transform:translateX(130%)}
+.owner-card__icon{transition:transform .35s var(--motion-ease),box-shadow .35s ease}
+.owner-card:hover .owner-card__icon{transform:translateY(-3px) rotate(-7deg);box-shadow:0 12px 30px rgba(222,94,143,.38)}
+.owner-steps__list li{transition:transform .3s var(--motion-ease),box-shadow .3s ease,border-color .3s ease}
+.owner-steps__list li:hover{transform:translateX(-7px);border-color:rgba(107,27,58,.28);box-shadow:0 18px 38px rgba(75,20,43,.12)}
+[dir="ltr"] .owner-steps__list li:hover{transform:translateX(7px)}
+.owner-steps__index{transition:transform .3s var(--motion-ease),box-shadow .3s ease}
+.owner-steps__list li:hover .owner-steps__index{transform:scale(1.08);box-shadow:0 0 0 7px rgba(104,24,50,.1)}
+
+/* Large photo callout */
+.pt__photo{transform:translateZ(0);transition:box-shadow .45s ease,border-color .45s ease}
+.pt__photo:hover{border-color:rgba(255,217,168,.48);box-shadow:0 40px 100px rgba(0,0,0,.58),0 0 90px rgba(224,88,127,.24)}
+.pt__frame img{transition:transform 1s var(--motion-ease),filter .8s ease}
+.pt__photo:hover .pt__frame img{transform:scale(1.035);filter:saturate(1.08)}
+.pt__copy .btn{transition:transform .28s var(--motion-ease),box-shadow .28s ease}
+.pt__copy .btn:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(244,185,122,.28)}
+
+/* Partner FAQ/chat and form */
+.cg__win{animation:chatFloat 7s ease-in-out infinite;transform-origin:center}
+.cg__qs button{position:relative;overflow:hidden}
+.cg__qs button::after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:0;width:3px;background:linear-gradient(#ffe2c2,#e0587f);transform:scaleY(0);transition:transform .25s ease}
+.cg__qs button.is-on::after{transform:scaleY(1)}
+.join{position:relative;overflow:hidden;background:radial-gradient(ellipse at 10% 20%,rgba(224,88,127,.09),transparent 35%),linear-gradient(135deg,#faf1e4,#fff8f1)}
+.join__card{position:relative;border:1px solid rgba(92,26,48,.08);transition:transform .35s var(--motion-ease),box-shadow .35s ease,border-color .35s ease}
+.join__card:hover{transform:translateY(-5px);border-color:rgba(224,88,127,.22);box-shadow:0 22px 55px rgba(92,26,48,.13)}
+.field input,.field select{min-height:42px;border-radius:10px}
+.join__submit{transition:transform .25s var(--motion-ease),box-shadow .25s ease,filter .25s ease}
+.join__submit:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 12px 26px rgba(92,26,48,.2);filter:saturate(1.08)}
+
+/* Partner application and guard request pages */
+.pp__hero{isolation:isolate}
+.pp__steps{overflow:hidden}
+.pp__step{transition:transform .35s var(--motion-ease)}
+.pp__step:hover{transform:translateY(-7px)}
+.pp__step small{transition:color .25s ease}
+.pp__step:hover small{color:var(--wine-700)}
+.guard-request__panel{transition:transform .35s var(--motion-ease),border-color .35s ease}
+.guard-request__panel:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.27)}
+.guard-request__panel input,.guard-request__panel textarea{min-height:46px}
+.guard-request__panel textarea{resize:vertical}
+
+/* Footer and controls */
+.fbrand__social a{width:36px;height:36px}
+.fcol li a{font-size:13px}
+.fcta{border-radius:20px;box-shadow:0 16px 42px rgba(0,0,0,.16)}
+.btn{isolation:isolate}
+.btn::after{pointer-events:none}
+
+@keyframes chatFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:860px){.cg__win{animation:none}.owner-steps__list li:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.owner-card,.owner-card::before,.owner-card__icon,.owner-steps__list li,.owner-steps__index,.pt__photo,.pt__frame img,.cg__win,.cg__qs button::after,.join__card,.join__submit,.pp__step,.guard-request__panel{animation:none!important;transition:none!important;transform:none!important}}
